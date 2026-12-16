@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S.N.A.F.T.T</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: monospace;
+      padding: 20px;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    #console {
+      white-space: pre-wrap;
+    }
+
+    #input-line {
+      font-family: monospace;
+      font-size: 18px;
+      color: white;
+      white-space: nowrap;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    #prompt {
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    #user-input {
+      background: none;
+      border: none;
+      outline: none;
+      color: white;
+      font-family: monospace;
+      font-size: 18px;
+      flex-grow: 1;
+      caret-color: white;
+    }
+
+    #user-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: bold;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="console"></div>
+
+  <div id="input-line">
+    <span id="prompt">C:\Users\Snaftt&gt;</span>
+
+    <input
+      type="text"
+      id="user-input"
+      placeholder="_"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+
+  <script>
+
+    const consoleElement = document.getElementById("console");
+    const inputLine = document.getElementById("input-line");
+    const userInput = document.getElementById("user-input");
+
+
+    // =====================================================
+    // WELCOME MESSAGE
+    // =====================================================
+
+    const welcomeText =
+`Hello, I am S.N.A.F.T.T., your Smart Navigation & Autonomous Fast-Transfer Terminal.
+
+Here are some places I have authorization to take you:
+
+Websites:
+- Snafttopia
+- Snaftt's Media Emporium
+- Ryan Gosling Fan Page
+
+YouTube Channels:
+- Snaftt
+- KarterLiveTV
+
+Other Socials:
+- GitHub
+- Spotify
+- SoundCloud
+- Twitch.tv
+
+Support:
+- Ko-fi
+- CashApp: $Snaftt
+
+Commissions:
+- Venmo Business
+- Commission Information
+
+
+(Type "/help" for commands)
+`;
+
+
+    let typingSpeed = 50;
+    let typingIndex = 0;
+    let typingInterval;
+
+
+    // =====================================================
+    // TYPEWRITER EFFECT
+    // =====================================================
+
+    function typeWriterEffect() {
+
+      if (typingIndex < welcomeText.length) {
+
+        consoleElement.textContent += welcomeText.charAt(typingIndex);
+
+        typingIndex++;
+
+        typingInterval = setTimeout(
+          typeWriterEffect,
+          typingSpeed
+        );
+
+      } else {
+
+        showPrompt();
+
+      }
+    }
+
+
+    // =====================================================
+    // SHOW INPUT
+    // =====================================================
+
+    function showPrompt() {
+
+      inputLine.style.display = "flex";
+
+      userInput.value = "";
+
+      userInput.focus();
+
+      scrollToBottom();
+    }
+
+
+    // =====================================================
+    // SCROLL
+    // =====================================================
+
+    function scrollToBottom() {
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    // =====================================================
+    // ADD LINES
+    // =====================================================
+
+    function addLines(text) {
+
+      text.split("\n").forEach(line => {
+
+        const div = document.createElement("div");
+
+        div.textContent = line;
+
+        consoleElement.appendChild(div);
+
+      });
+
+      scrollToBottom();
+
+    }
+
+
+    // =====================================================
+    // OVERWRITE LAST LINE
+    // =====================================================
+
+    function overwriteLastLine(text) {
+
+      const lines = consoleElement.children;
+
+      if (lines.length === 0) {
+        return;
+      }
+
+      lines[lines.length - 1].textContent = text;
+
+      scrollToBottom();
+
+    }
+
+
+    // =====================================================
+    // REDIRECT COUNTDOWN
+    // =====================================================
+
+    function redirectCountdown(url) {
+
+      let count = 3;
+
+      function tick() {
+
+        if (count > 0) {
+
+          overwriteLastLine(
+            `S:\\Users\\Snaftt> Redirecting in ${count}...`
+          );
+
+          count--;
+
+          setTimeout(tick, 1000);
+
+        } else {
+
+          window.location.href = url;
+
+        }
+
+      }
+
+      tick();
+
+    }
+
+
+    // =====================================================
+    // COMMAND INPUT
+    // =====================================================
+
+    userInput.addEventListener("keydown", function (e) {
+
+      if (e.key === "Enter") {
+
+        const inputVal = userInput.value.trim();
+
+        if (!inputVal) {
+          return;
+        }
+
+        inputLine.style.display = "none";
+
+        const commandLine = document.createElement("div");
+
+        commandLine.textContent =
+          `S:\\Users\\Snaftt> ${inputVal}`;
+
+        consoleElement.appendChild(commandLine);
+
+        scrollToBottom();
+
+        processInput(inputVal);
+
+      }
+
+    });
+
+
+    // =====================================================
+    // PROCESS COMMAND
+    // =====================================================
+
+    function processInput(input) {
+
+      input = input.trim().toLowerCase();
+
+
+      // ===================================================
+      // WEBSITES
+      // ===================================================
+
+      if (
+        input === "snafttopia" ||
+        input === "st"
+      ) {
+
+        redirectCountdown(
+          "snafttopia.html"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      } else if (
+        input === "snaftt's media emporium" ||
+        input === "media emporium" ||
+        input === "me"
+      ) {
+
+        redirectCountdown(
+          "media.html"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      } else if (
+        input === "ryan gosling fan page" ||
+        input === "ryan gosling" ||
+        input === "rg"
+      ) {
+
+        redirectCountdown(
+          "https://snaftt.github.io/RyanGosling/"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      // ===================================================
+      // YOUTUBE
+      // ===================================================
+
+      } else if (
+        input === "snaftt" ||
+        input === "s"
+      ) {
+
+        redirectCountdown(
+          "https://www.youtube.com/@Snaftt"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      } else if (
+        input === "karterlivetv" ||
+        input === "karterlive" ||
+        input === "kltv" ||
+        input === "k"
+      ) {
+
+        redirectCountdown(
+          "https://www.youtube.com/@karterliveTV"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      // ===================================================
+      // SUPPORT
+      // ===================================================
+
+      } else if (
+        input === "ko-fi" ||
+        input === "kofi" ||
+        input === "kf"
+      ) {
+
+        redirectCountdown(
+          "https://ko-fi.com/snaftt"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      // ===================================================
+      // COMMISSIONS
+      // ===================================================
+
+      } else if (
+        input === "venmo" ||
+        input === "venmo business" ||
+        input === "v"
+      ) {
+
+        redirectCountdown(
+          "https://account.venmo.com/u/SnafttsmediaEmporium"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      } else if (
+        input === "commission information" ||
+        input === "commission info" ||
+        input === "commissions" ||
+        input === "commission" ||
+        input === "ci"
+      ) {
+
+        redirectCountdown(
+          "PASTE_COMMISSION_PDF_LINK_HERE"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      // ===================================================
+      // SOCIALS
+      // ===================================================
+
+      } else if (
+        input === "github" ||
+        input === "gh"
+      ) {
+
+        redirectCountdown(
+          "https://github.com/Snaftt"
+        );
+
+        setTimeout(showPrompt, 4000);
+        
+      } else if (
+        input === "soundcloud" ||
+        input === "sc"
+      ) {
+
+        redirectCountdown(
+          "https://github.com/Snaftt"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+      } else if (
+        input === "spotify" ||
+        input === "sp"
+      ) {
+
+        redirectCountdown(
+          "https://open.spotify.com/user/cjotie06?si=e5qf1yvqTWaa8nz3pYtK3A"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      } else if (
+        input === "twitch.tv" ||
+        input === "twitch" ||
+        input === "tv"
+      ) {
+
+        redirectCountdown(
+          "https://www.twitch.tv/snaftt"
+        );
+
+        setTimeout(showPrompt, 4000);
+
+
+      // ===================================================
+      // HELP
+      // ===================================================
+
+      } else if (
+        input === "/help" ||
+        input === "help"
+      ) {
+
+        addLines(
+`Commands:
+
+Websites:
+- Snafttopia (st)
+- Snaftt's Media Emporium (me)
+- Ryan Gosling Fan Page (rg)
+
+YouTube:
+- Snaftt (s)
+- KarterLiveTV (k)
+
+Socials:
+- GitHub (gh)
+- Spotify (sp)
+- SoundCloud (sc)
+- Twitch.tv (tv)
+
+Support:
+- Ko-fi (kf)
+
+Commissions:
+- Venmo Business (v)
+- Commission Information (ci)
+
+
+
+(Hint: Double tap the screen or press the down arrow to speed up text.)
+`
+        );
+
+        showPrompt();
+
+
+      // ===================================================
+      // INVALID COMMAND
+      // ===================================================
+
+      } else {
+
+        addLines(
+`${input}
+Invalid command. Please type one of the available options.
+`
+        );
+
+        showPrompt();
+
+      }
+
+    }
+
+
+    // =====================================================
+    // SPEED UP WITH ARROW DOWN
+    // =====================================================
+
+    document.addEventListener("keydown", function (event) {
+
+      if (event.key === "ArrowDown") {
+
+        typingSpeed = 10;
+
+        clearTimeout(typingInterval);
+
+        typeWriterEffect();
+
+      }
+
+    });
+
+
+    // =====================================================
+    // SPEED UP WITH DOUBLE CLICK
+    // =====================================================
+
+    document.addEventListener("dblclick", function () {
+
+      typingSpeed = 10;
+
+      clearTimeout(typingInterval);
+
+      typeWriterEffect();
+
+    });
+
+
+    // =====================================================
+    // PAGE LOAD
+    // =====================================================
+
+    window.onload = () => {
+
+      typingIndex = 0;
+
+      consoleElement.textContent = "";
+
+      typingSpeed = 50;
+
+      typeWriterEffect();
+
+    };
+
+  </script>
+
+</body>
+
+</html>
